@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Intelly</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#2f55ff;--bg2:#00a8ff;--bg3:#82d9ff;--ink:#0b2a5b;--mute:#4a6a96;--card:rgba(255,255,255,.82);--line:rgba(11,42,91,.15);--logo:#c4fdff;--side:rgba(255,255,255,.2);--acc:#1b6bff;--accInk:#fff;--err:#c0262d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#10206b;--bg2:#0a5a9c;--bg3:#1a7fb0;--ink:#eaf6ff;--mute:#a9c6e6;--card:rgba(10,25,60,.72);--line:rgba(255,255,255,.18);--side:rgba(0,0,30,.28)}}
+:root[data-theme="dark"]{--bg1:#10206b;--bg2:#0a5a9c;--bg3:#1a7fb0;--ink:#eaf6ff;--mute:#a9c6e6;--card:rgba(10,25,60,.72);--line:rgba(255,255,255,.18);--side:rgba(0,0,30,.28)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;font-family:'Itim','Chalkboard SE','Comic Sans MS',system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 45%,var(--bg3) 100%) fixed;font-size:17px}
+.logo{font-size:44px;color:var(--logo);text-shadow:0 2px 8px rgba(0,40,120,.25);margin:0;cursor:default;letter-spacing:.5px}
+#auth{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,30,100,.2)}
+#auth .card{width:100%;max-width:400px}
+.tabs{display:flex;background:var(--line);border-radius:14px;padding:4px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:none;font:inherit;color:var(--mute);padding:9px;border-radius:11px;cursor:pointer}
+.tabs button.on{background:var(--acc);color:var(--accInk)}
+label{display:block;font-size:15px;color:var(--mute);margin:12px 0 4px}
+input{width:100%;font:inherit;font-size:17px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.9);color:#0b2a5b}
+input:focus{outline:2px solid var(--acc)}
+.btn{width:100%;font:inherit;border:0;border-radius:12px;padding:12px;margin-top:16px;background:var(--acc);color:var(--accInk);cursor:pointer;font-size:18px}
+.btn.alt{background:#fff;color:#0b2a5b;border:1px solid var(--line);margin-top:10px;display:flex;align-items:center;justify-content:center;gap:9px}
+.or{text-align:center;color:var(--mute);margin:16px 0 2px;font-size:15px}
+.msg{min-height:22px;margin-top:10px;font-size:15px;color:var(--err)}
+.msg.ok{color:var(--mute)}
+#app{display:none;min-height:100vh}
+#app.show{display:flex}
+aside{width:230px;flex:none;background:var(--side);backdrop-filter:blur(10px);padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;border-right:1px solid var(--line)}
+aside .logo{font-size:36px;margin:0 0 16px 8px;cursor:pointer}
+.nav{display:flex;align-items:center;gap:10px;border:0;background:none;font:inherit;font-size:18px;text-align:left;color:#fff;padding:11px 14px;border-radius:12px;cursor:pointer}
+.nav.on{background:rgba(255,255,255,.9);color:#0b2a5b}
+.nav:hover:not(.on){background:rgba(255,255,255,.2)}
+main{flex:1;padding:28px;min-width:0}
+main h2{margin:0 0 4px;font-size:30px;color:#fff;text-shadow:0 1px 6px rgba(0,40,120,.25)}
+main .sub{color:#fff;opacity:.9;margin:0 0 20px}
+.empty{text-align:center;padding:48px 20px;font-size:21px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row span:first-child{color:var(--mute)}
+.btn.sm{width:auto;padding:9px 18px;font-size:16px;margin-top:14px}
+.post{padding:14px 0;border-bottom:1px solid var(--line)}
+@media (max-width:700px){#app.show{flex-direction:column}aside{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;padding:12px;border:0;align-items:center}aside .logo{width:100%;margin:0 0 4px 4px}.nav{padding:8px 11px;font-size:16px}main{padding:18px}}
+.tag{color:#fff;min-height:28px;font-size:20px;text-align:center}.tag::after{content:'|';margin-left:2px;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+textarea{width:100%;font:inherit;font-size:17px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.9);color:#0b2a5b;resize:vertical}
+textarea:focus{outline:2px solid var(--acc)}
+.thumb{height:150px;border:2px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--mute);cursor:pointer;background-size:cover;background-position:center}
+.bar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.slide{margin-bottom:16px;max-width:720px;position:relative}.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dots{position:relative}.dbtn{border:0;background:none;font-size:26px;cursor:pointer;color:var(--ink);padding:0 8px}
+.menu{position:absolute;right:0;top:34px;z-index:5;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,30,100,.3);padding:6px;display:flex;flex-direction:column;min-width:170px}
+.menu button{border:0;background:none;font:inherit;text-align:left;padding:9px 12px;border-radius:8px;cursor:pointer;color:#0b2a5b}.menu button:hover{background:#e6f1ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ans{display:flex;align-items:center;gap:8px;border-radius:14px;padding:10px;color:#fff;min-height:64px}
+.ans input[type=text]{background:rgba(255,255,255,.95)}.ans b{font-weight:400;font-size:14px;min-width:42px}
+.ck{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font-size:18px;cursor:pointer}.ck.on{background:#fff;color:#0b2a5b}
+.qi{max-width:100%;max-height:220px;border-radius:12px;display:block;margin:10px 0}
+.link{border:0;background:none;font:inherit;color:var(--acc);cursor:pointer;padding:6px 0;margin-right:12px}
+.plus{display:block;width:56px;height:56px;border-radius:50%;border:0;background:#fff;color:#0b2a5b;font-size:34px;cursor:pointer;margin:6px 0 40px;box-shadow:0 4px 14px rgba(0,30,100,.3)}
+.qc{display:flex;gap:12px;align-items:center}.tn{width:72px;height:72px;border-radius:12px;object-fit:cover;background:var(--line);flex:none}
+.sc{margin-bottom:16px;max-width:560px}.sc h3{margin:0 0 6px}.danger{background:var(--err)!important;color:#fff!important}
+.sc select{font:inherit;padding:6px;border-radius:8px}
+</style>
+</head>
+<body>
+
+<section id="auth">
+  <h1 class="logo">Intelly</h1>
+  <div class="tag" id="tag" aria-label="Create Quizzes, and the price? Free."></div>
+  <div class="card">
+    <div class="tabs"><button id="tLogin" class="on">Log In</button><button id="tSignup">Sign Up</button></div>
+    <form id="f" onsubmit="return false">
+      <div id="gUser" style="display:none"><label for="user">Username</label><input id="user" autocomplete="username" placeholder="Choose a username"></div>
+      <label for="id" id="idLbl">Email or username</label><input id="id" autocomplete="username" placeholder="you@example.com">
+      <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" placeholder="Password">
+      <div id="gConf" style="display:none"><label for="pw2">Confirm password</label><input id="pw2" type="password" autocomplete="new-password" placeholder="Repeat password"></div>
+      <div class="msg" id="msg"></div>
+      <button class="btn" id="go" type="submit" style="margin-top:4px">Log In</button>
+    </form>
+    
+  </div>
+</section>
+
+<div id="app">
+  <aside>
+    <h1 class="logo" id="home">Intelly</h1>
+    <button class="nav" data-v="create">✏️ Create Quiz</button>
+    <button class="nav" data-v="account">👤 Account</button>
+    <button class="nav" data-v="library">📚 Quiz Library</button>
+    <button class="nav" data-v="settings">⚙️ Settings</button>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbyKsMoH7Y_Eo_MH2le2OC0khhHlIc84aikT73yn6CBi5kmmhDn-F3anvyaemXQ8FzEE/exec';
+var K={theme:'intelly_theme',reduce:'intelly_reduce',tok:'intelly_token'};
+function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
+var token=ld(K.tok,''),mode='login',view='home',user=null;
+var NOAPI='Intelly is not connected yet. Open SETUP.md and paste your Web App address into this file.';
+async function call(a,d){
+ if(API.indexOf('https://')!==0)return{error:NOAPI};
+ try{
+  var r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:a,token:token},d||{}))});
+  var j=await r.json();
+  if(j.error==='auth'&&token){dropSession();msg('Your session expired. Please log in again.')}
+  return j
+ }catch(e){return{error:'Could not reach the Intelly server. Check your connection and try again.'}}}
+function msg(t,ok){var m=$('msg');m.textContent=t||'';m.className='msg'+(ok?' ok':'')}
+function setMode(m){mode=m;var s=m==='signup';
+ $('tSignup').className=s?'on':'';$('tLogin').className=s?'':'on';
+ $('gUser').style.display=s?'block':'none';$('gConf').style.display=s?'block':'none';
+ $('idLbl').textContent=s?'Email':'Email or username';$('id').placeholder=s?'you@example.com':'you@example.com or username';
+ $('pw').autocomplete=s?'new-password':'current-password';
+ $('go').textContent=s?'Create Account':'Log In';msg('')}
+$('tLogin').onclick=function(){setMode('login')};
+$('tSignup').onclick=function(){setMode('signup')};
+['id','pw','pw2','user'].forEach(function(i){$(i).addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click()})});
+function start(r){token=r.token;sv(K.tok,token);enter(r.user)}
+$('go').onclick=async function(){
+ var id=$('id').value.trim(),pw=$('pw').value;
+ if(!id||!pw){msg('Please fill in all fields.');return}
+ var un=$('user').value.trim();
+ if(mode==='signup'){
+  if(un.length<2){msg('Choose a username (2+ characters).');return}
+  if(!/^\S+@\S+\.\S+$/.test(id)){msg('Enter a valid email.');return}
+  if(pw.length<6){msg('Password must be at least 6 characters.');return}
+  if(pw!==$('pw2').value){msg('Passwords do not match.');return}
+ }
+ $('go').disabled=true;msg('Working... the first request can take a few seconds.',true);
+ var r=mode==='login'?await call('login',{identifier:id,password:pw}):await call('signup',{email:id,username:un,password:pw});
+ $('go').disabled=false;
+ if(r.error==='no_account'){var em=id.indexOf('@')>0?id:'';setMode('signup');$('id').value=em;if(!em)$('user').value=id;msg('No account found. Please sign up to continue.');return}
+ if(r.error){msg(r.error==='bad_password'?'Incorrect password.':r.error);return}
+ start(r)};
+var MODES={question:'Question',tf:'True or False',type:'Type-in',multi:'Multiple Answer'};
+var COL=[['Red','#e5383b'],['Blue','#1b6bff'],['Green','#2fb344'],['Grey','#7a8594']];
+var draft=null,menuOpen=-1;
+function typer(){var el=$('tag'),t='Create Quizzes, and the price? Free.',i=0,d=0;
+ if(ld(K.reduce,false)||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){el.textContent=t;return}
+ (function tick(){if(!d){i++;el.textContent=t.slice(0,i);if(i===t.length){d=1;return setTimeout(tick,1800)}return setTimeout(tick,70)}
+ i--;el.textContent=t.slice(0,i);if(i===0){d=0;return setTimeout(tick,500)}setTimeout(tick,35)})()}
+function pick(cb,mx){var f=document.createElement('input');f.type='file';f.accept='image/*';f.style.display='none';document.body.appendChild(f);
+ f.onchange=function(){var file=f.files[0];f.remove();if(!file)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,(mx||800)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.6))};im.src=r.result};r.readAsDataURL(file)};f.click()}
+function newSlide(){return{mode:'question',q:'',img:'',a:['','','',''],c:[0],tf:true,t:''}}
+function renderCreate(){var m=$('main'),thumb='';
+ m.innerHTML='<h2>Create a Quiz</h2><p class="sub">Start with the basics</p><div class="card" style="max-width:560px"><label>Name</label><input id="qn" maxlength="60" placeholder="Quiz name"><label>Thumbnail</label><div id="thb" class="thumb">Tap to choose a photo</div><label>Description</label><textarea id="qd" rows="3" maxlength="300" placeholder="What is this quiz about?"></textarea><div class="msg" id="cm"></div><button class="btn" id="cb" style="margin-top:4px">Create</button></div>';
+ $('thb').onclick=function(){pick(function(d){thumb=d;var b=$('thb');b.style.backgroundImage='url('+d+')';b.textContent=''},320)};
+ $('cb').onclick=function(){var n=$('qn').value.trim();if(!n){msg2('Give your quiz a name.');return}
+  draft={id:uid(),owner:user.email,title:n,desc:$('qd').value.trim(),thumb:thumb,slides:[newSlide()]};menuOpen=-1;renderBuilder()}}
+function msg2(t){var e=$('cm');if(e)e.textContent=t}
+function slideHtml(s,i){
+ var h='<div class="card slide"><div class="sh"><b>Slide '+(i+1)+' \u00b7 '+MODES[s.mode]+'</b><span class="dots"><button class="dbtn" data-act="menu" data-i="'+i+'" aria-label="Change question mode">\u22ee</button>';
+ if(menuOpen===i)h+='<div class="menu">'+Object.keys(MODES).map(function(k){return '<button data-act="mode" data-i="'+i+'" data-m="'+k+'">'+MODES[k]+'</button>'}).join('')+'</div>';
+ h+='</span></div><textarea data-i="'+i+'" data-k="q" rows="2" placeholder="Type your question">'+esc(s.q)+'</textarea>';
+ h+=s.img?'<img class="qi" alt="" src="'+s.img+'"><button class="link" data-act="img" data-i="'+i+'">Replace image</button><button class="link" data-act="rmimg" data-i="'+i+'">Remove image</button>':'<div><button class="link" data-act="img" data-i="'+i+'">+ Add image</button></div>';
+ if(s.mode==='question'||s.mode==='multi'){h+='<div class="grid">'+COL.map(function(c,j){var on=s.c.indexOf(j)>-1;return '<div class="ans" style="background:'+c[1]+'"><b>'+c[0]+'</b><input type="text" data-i="'+i+'" data-k="a" data-j="'+j+'" value="'+esc(s.a[j])+'" placeholder="Answer"><button class="ck'+(on?' on':'')+'" data-act="cor" data-i="'+i+'" data-j="'+j+'" aria-label="Mark correct">\u2713</button></div>'}).join('')+'</div><div style="color:var(--mute);margin-top:8px">'+(s.mode==='multi'?'Tick every correct answer.':'Tick the one correct answer.')+'</div>'}
+ else if(s.mode==='tf'){h+='<div class="grid">'+[[true,'True','#1b6bff'],[false,'False','#e5383b']].map(function(o){return '<button class="ans" data-act="tf" data-i="'+i+'" data-v="'+o[0]+'" style="border:0;font:inherit;font-size:20px;cursor:pointer;justify-content:center;background:'+o[2]+';'+(s.tf===o[0]?'outline:4px solid var(--ink)':'opacity:.6')+'">'+o[1]+(s.tf===o[0]?' \u2713':'')+'</button>'}).join('')+'</div>'}
+ else{h+='<label>Correct answer</label><input type="text" data-i="'+i+'" data-k="t" value="'+esc(s.t)+'" placeholder="What players must type">'}
+ return h+'</div>'}
+function renderBuilder(){var y=window.scrollY,m=$('main'),q=draft;
+ var h='<div class="bar"><div><h2>Intelly Quiz Builder</h2><p class="sub" style="margin:0">'+esc(q.title)+'</p></div><button class="btn sm" id="sv" style="margin:0">Save</button></div><div class="msg" id="cm" style="color:#fff;font-size:17px"></div>';
+ q.slides.forEach(function(s,i){h+=slideHtml(s,i)});
+ m.innerHTML=h+'<button class="plus" id="add" aria-label="Add slide">+</button>';window.scrollTo(0,y)}
+function validate(){for(var i=0;i<draft.slides.length;i++){var s=draft.slides[i],n='Slide '+(i+1)+': ';
+ if(!s.q.trim())return n+'type a question.';
+ if(s.mode==='type'&&!s.t.trim())return n+'enter the correct answer.';
+ if(s.mode==='question'||s.mode==='multi'){if(!s.c.length||s.c.some(function(j){return!s.a[j].trim()}))return n+'mark a filled-in answer as correct.';if(s.a.filter(function(x){return x.trim()}).length<2)return n+'fill in at least two answers.'}}return ''}
+$('main').addEventListener('input',function(e){var t=e.target,s=draft&&draft.slides[t.dataset.i];if(!s||!t.dataset.k)return;
+ if(t.dataset.k==='a')s.a[+t.dataset.j]=t.value;else s[t.dataset.k]=t.value});
+$('main').addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b||!draft||view!=='create')return;
+ var a=b.dataset.act,i=+b.dataset.i,s=draft.slides[i];
+ if(a==='menu'){menuOpen=menuOpen===i?-1:i}
+ else if(a==='mode'){s.mode=b.dataset.m;if(s.mode==='question')s.c=[s.c[0]||0];menuOpen=-1}
+ else if(a==='cor'){var j=+b.dataset.j;if(s.mode==='multi'){var k=s.c.indexOf(j);if(k>-1)s.c.splice(k,1);else s.c.push(j)}else s.c=[j]}
+ else if(a==='tf'){s.tf=b.dataset.v==='true'}
+ else if(a==='rmimg'){s.img=''}
+ else if(a==='img'){return pick(function(d){s.img=d;renderBuilder()})}
+ renderBuilder()});
+$('main').addEventListener('click',async function(e){var b=e.target.closest('#add,#sv');if(!b||!draft||view!=='create')return;
+ if(b.id==='add'){draft.slides.push(newSlide());renderBuilder();window.scrollTo(0,document.body.scrollHeight);return}
+ var err=validate();if(err){msg2(err);return}
+ b.disabled=true;msg2('Saving...');
+ var r=await call('save',{quiz:{id:draft.id,title:draft.title,desc:draft.desc,thumb:draft.thumb,slides:draft.slides}});
+ b.disabled=false;
+ if(r.error){msg2('Could not save: '+r.error);return}
+ draft=null;go('library')});
+function twice(b,fn){b.onclick=function(){if(b.dataset.s){fn();return}b.dataset.s=1;b.textContent='Click again to confirm'}}
+function card(p,mine){return '<div class="post qc">'+(p.thumb?'<img class="tn" alt="" src="'+esc(p.thumb)+'">':'<div class="tn"></div>')+'<div style="flex:1;min-width:0"><b>'+esc(p.title)+'</b>'+(mine?'':'<div style="color:var(--mute)">by '+esc(p.author)+'</div>')+'<div>'+esc(p.desc)+'</div><div style="color:var(--mute)">'+p.n+(p.n===1?' slide':' slides')+(mine?(p.published?' \u00b7 Published':' \u00b7 Private'):'')+'</div>'+(mine?'<button class="link" data-pub="'+esc(p.id)+'">'+(p.published?'Unpublish':'Publish')+'</button><button class="link" data-del="'+esc(p.id)+'">Delete</button>':'')+'</div></div>'}
+$('main').addEventListener('click',async function(e){var b=e.target.closest('[data-pub],[data-del]');if(!b||view!=='library')return;
+ if(b.dataset.pub){await call('publish',{id:b.dataset.pub,published:b.textContent!=='Unpublish'});return go('library')}
+ if(!b.dataset.s){b.dataset.s=1;b.textContent='Confirm delete?';return}
+ await call('delete',{id:b.dataset.del});go('library')});
+function nav(v){view=v;document.querySelectorAll('.nav').forEach(function(b){b.className='nav'+(b.dataset.v===v?' on':'')})}
+async function go(v){nav(v);var m=$('main');if(!user)return;
+ if(v==='create'){draft=null;return renderCreate()}
+ if(v==='settings')return renderSettings();
+ if(v==='account'){
+  m.innerHTML='<h2>Account</h2><p class="sub">Your Intelly profile</p><div class="card"><div class="row"><span>Username</span><span>'+esc(user.username)+'</span></div><div class="row"><span>Email</span><span>'+esc(user.email)+'</span></div><div class="row"><span>Member since</span><span>'+new Date(user.created).toLocaleDateString()+'</span></div><button class="btn sm" id="out">Log Out</button></div>';
+  $('out').onclick=async function(){await call('logout');dropSession()};return}
+ var lib=v==='library';
+ m.innerHTML='<h2>'+(lib?'Quiz Library':'Discover')+'</h2><p class="sub">'+(lib?'Your quizzes live here':'Quizzes shared by the Intelly community')+'</p><div class="card" id="list"><div class="empty">Loading...</div></div>';
+ var r=await call(lib?'mine':'feed');if(view!==v||!$('list'))return;var l=$('list');
+ if(r.error){if(r.error!=='auth')l.innerHTML='<div class="empty">Could not load quizzes. Please try again.</div>';return}
+ l.innerHTML=r.quizzes.length?r.quizzes.map(function(p){return card(p,lib)}).join(''):'<div class="empty">'+(lib?'Your library is empty.':'No Posts Yet! Check in on this page later.')+'</div>'}
+function renderSettings(){var m=$('main');
+ m.innerHTML='<h2>Settings</h2><p class="sub">Make Intelly yours</p>'+
+ '<div class="card sc"><h3>Appearance</h3><div class="row"><span>Theme</span><select id="th"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="row"><span>Reduce animations</span><input type="checkbox" id="rd" style="width:auto"></div></div>'+
+ '<div class="card sc"><h3>Profile</h3><label>Username</label><input id="nu" maxlength="30" value="'+esc(user.username)+'"><button class="btn sm" id="nus">Update username</button><label>Current password</label><input id="op" type="password" autocomplete="current-password"><label>New password</label><input id="np" type="password" autocomplete="new-password"><button class="btn sm" id="nps">Change password</button><div class="msg" id="sm"></div></div>'+
+ '<div class="card sc"><h3>Your data</h3><div class="row"><span>Delete all my quizzes</span><button class="btn sm danger" id="dq" style="margin:0">Delete quizzes</button></div><div class="row"><span>Delete account</span><button class="btn sm danger" id="da" style="margin:0">Delete account</button></div></div>';
+ function sm(t){var e=$('sm');if(e)e.textContent=t}
+ $('th').value=ld(K.theme,'auto');$('th').onchange=function(){sv(K.theme,this.value);theme()};
+ $('rd').checked=!!ld(K.reduce,false);$('rd').onchange=function(){sv(K.reduce,this.checked)};
+ $('nus').onclick=async function(){var v=$('nu').value.trim();if(v.length<2){sm('Username must be 2+ characters.');return}
+  var r=await call('setUsername',{username:v});if(r.error){sm(r.error);return}user.username=v;sm('Username updated.')};
+ $('nps').onclick=async function(){var r=await call('setPassword',{oldPassword:$('op').value,newPassword:$('np').value});
+  if(r.error){sm(r.error);return}$('op').value='';$('np').value='';sm('Password changed.')};
+ twice($('dq'),async function(){await call('deleteQuizzes');renderSettings()});
+ twice($('da'),async function(){var r=await call('deleteAccount');if(r.error){sm(r.error);return}dropSession()})}
+function theme(){var t=ld(K.theme,'auto'),r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t)}
+function enter(u){user=u;$('auth').style.display='none';$('app').className='show';go('home')}
+function dropSession(){token='';sv(K.tok,'');user=null;draft=null;$('pw').value='';setMode('login');$('auth').style.display='flex';$('app').className=''}
+document.querySelectorAll('.nav').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
+$('home').onclick=function(){go('home')};
+typer();theme();
+if(token){$('go').disabled=true;msg('Signing you in...',true);call('me').then(function(r){$('go').disabled=false;if(r.user){msg('');enter(r.user)}else if(r.error&&r.error!=='auth')msg(r.error)})}
+else if(API.indexOf('https://')!==0)msg(NOAPI);
+})();
+</script>
+</body>
+</html>
